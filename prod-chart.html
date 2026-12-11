@@ -1,7 +1,8 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>정렬·집계 결과를 차트로 설명하기 · ITQ 엑셀</title><style>:root{--ink:#18303c;--blue:#194d64;--pale:#eaf3f4}*{box-sizing:border-box}body{margin:0;background:#f2f5f5;color:var(--ink);font:16px/1.55 system-ui,"맑은 고딕",sans-serif}main{max-width:870px;margin:auto;padding:1rem}header,section{background:white;margin:.8rem 0;padding:clamp(1rem,4vw,2rem);border:1px solid #c3cfd1;border-radius:10px}header{border-top:5px solid var(--blue)}h1,h2,h3{line-height:1.32;margin:.55rem 0}a{color:var(--blue);font-weight:650}button,nav a{color:var(--blue);font:inherit;font-weight:650;background:white;border:1px solid #9cafb5;border-radius:5px;cursor:pointer;padding:.35rem .75rem}button:disabled{opacity:.45;cursor:default}nav,.controls,.identity{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}.slide{margin:.65rem 0;padding:.75rem 1rem;background:var(--pale);border-left:4px solid var(--blue)}.slide p,.task-row p{margin:.35rem 0}button.primary{color:white;background:var(--blue)}label{display:block;font-weight:650;margin:.7rem 0}.identity label{flex:1 1 75px}input,textarea{width:100%;display:block;font:inherit;padding:.4rem;border:1px solid #74878d;border-radius:4px}textarea{min-height:4.3rem}.write{height:1.9rem;border-bottom:1px solid #92a1a4}.task-row{margin:1rem 0}.paper{display:none}[hidden]{display:none!important}.model{margin:.6rem 0;padding:.45rem .65rem;border:1px solid #b5c5c9}.model p{margin:.25rem 0}.model table{width:100%;border-collapse:collapse;font-size:.95em}.model td,.model th{text-align:left;border:1px solid #a7b4b8;padding:.25rem}.model caption{text-align:left;font-weight:700;padding:.2rem 0}.model svg{display:block;margin:auto;width:100%;max-width:640px;height:auto}.tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:.6rem}.module-nav{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0}
 .handout{margin:.6rem 0;padding:.6rem .8rem;background:var(--pale);border-left:4px solid var(--blue)}.handout p{margin:.2rem 0 .5rem}@media screen{.drawing{overflow-x:auto}.drawing svg{min-width:560px}}@media screen and (min-width:640px){.model p.screen{display:none}}.model table{font-variant-numeric:tabular-nums}.model svg.bar{max-width:400px;margin:0}
 @page{size:A4 portrait;margin:11mm}@media print{body,main,#worksheet{background:white;color:black;padding:0;margin:0;border:none;max-width:none}main>*:not(#worksheet),#worksheet button,.screen{display:none!important}.paper{display:block}h2{font-size:14pt;margin:0 0 1mm}.model,.task-row{break-inside:avoid}.model{font-size:8.6pt;line-height:1.25;margin:1mm 0;padding:1.2mm 2.5mm}.model svg{width:150mm}.model svg.tool{width:132mm}.model table{font-size:8.3pt}.model td,.model th{padding:.3mm 1.2mm}.tables{grid-template-columns:1fr 1fr;gap:2.5mm}.task-row{margin:1.2mm 0}.task-row p{font-size:9.4pt;margin:0;line-height:1.3}.task-row b{font-size:10.4pt}.write{height:6mm}p.paper{font-size:10pt;margin:1mm 0}}
-.quick{border-top:1px solid #c4cfd3;padding:.8rem 0}.quick p{margin:.3rem 0}.quick button{margin:.25rem .4rem .25rem 0}.quick [role=status]{color:#234e61;font-weight:650}.practice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:.2rem 1.4rem}@media print{.write{height:6mm}.task-row{margin:.4mm 0;line-height:1.25}.task-row b,.task-row p{display:inline}.task-row p:before{content:"　"}.model{font-size:8pt}.model table{font-size:7.8pt}.model svg.bar{width:82mm}}@media print{
+.quick{border-top:1px solid #c4cfd3;padding:.8rem 0}.quick p{margin:.3rem 0}.quick button{margin:.25rem .4rem .25rem 0}.quick [role=status]{color:#234e61;font-weight:650}.practice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:.2rem 1.4rem}@media print{.write{height:6mm}.task-row{margin:.4mm 0;line-height:1.25}.task-row b,.task-row p{display:inline}.task-row p:before{content:"　"}.model{font-size:8pt}.model table{font-size:7.8pt}.model svg.bar{width:82mm}}
+@media print{
 #worksheet .model {font-size:10.5pt;line-height:1.4;margin:3mm 0;padding:1mm 2mm}
 #worksheet .model table {font-size:9.8pt;line-height:1.3}
 #worksheet .model td,#worksheet .model th{padding:1.3mm .8mm;white-space:nowrap}
@@ -15,21 +16,120 @@
 #worksheet .task-row:nth-of-type(n+4){margin:5mm 0}
 #worksheet .task-row:nth-of-type(n+4) .write{height:11.7mm}
 #worksheet .task-row:nth-of-type(4):before{content:"실습 기록   |   앞장 자료와 통합문서의 수식 입력줄을 대조해 근거를 남기세요.";display:block;border-bottom:1pt solid;margin-bottom:5mm;padding-bottom:2mm;font-size:12pt;font-weight:700}
-}</style></head>
+}
+@media print{#worksheet .model svg.bar text{font-size:12.5px}#worksheet .model svg.bar text[font-size="8.5"]{font-size:12px;letter-spacing:-.6px} #worksheet .model svg.bar text[font-size="11"]{font-size:13px}} </style>
+<link rel="stylesheet" href="weeks.css"></head>
 <body><main><header><a href="index.html">ITQ 엑셀 홈</a><p>ITQ 엑셀 · 집중 수업 3~5차시 · 학기 편성 9~17주</p><h1>정렬·집계 결과를 차트로 설명하기</h1><p>들어온 순서대로 쌓인 전표를 정렬하고 걸러서 본 뒤, 전주와 금주의 공정별 실적을 집계해 차트로 나타냅니다. 차트에서 읽은 변화가 원자료의 어느 값에서 나왔는지 설명하세요.</p><p class="screen">1~2차시 생산일보의 수식과 $ 고정을 이어서 씁니다. ITQ 엑셀의 정렬·부분합과 그래프 작업을 준비하는 연습입니다. 자료는 수업용 가상 자료입니다.</p><nav aria-label="수업 자료"><a href="#slides">설명 슬라이드</a><a href="#practice">주차별 연습</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a></nav></header>
-<section id="slides"><h2>설명 슬라이드</h2><article class="slide"><small>9주 · 1차시</small><h3>첫째 기준 안에서 둘째 기준으로</h3><p>두 기준 정렬은 <b>첫째 기준으로 모은 뒤, 같은 값끼리 둘째 기준</b>으로 줄을 세웁니다. 범위는 표 전체를 잡아야 한 전표의 모든 열이 함께 움직입니다. 전표 하나를 정해 정렬 전후의 값을 비교합니다.</p><p>시범: 지역 → 학번순으로 정렬하면 같은 지역 학생이 모이고 그 안에서 학번이 작은 순서가 됩니다.</p><p><b>한 열만 골라 정렬하면 전표는 어떻게 될까요?</b></p></article>
-<article class="slide" hidden><small>10주 · 1차시</small><h3>조건의 말을 부등호로 바꾼다</h3><p>「넘긴」은 <b>초과(>)</b>, 「이상」은 <b>>=</b>입니다. 조건과 <b>딱 같은 값</b>이 들어갔는지 확인합니다. 걸러진 첫 행과 마지막 행을 원자료에서 찾아 맞춥니다.</p><p>시범: 온도가 80을 넘긴 기록을 거르니 81, 85가 나왔습니다. 80인 줄은 나오지 않아야 합니다.</p><p><b>걸러진 줄이 없으면 조건이 틀린 것일까요?</b></p></article>
-<article class="slide" hidden><small>11주 · 1차시</small><h3>조건 두 개로 한 칸을 채운다</h3><p>집계표의 한 칸은 <b>줄의 공정과 열의 주</b>를 모두 만족하는 실적의 합입니다. =SUMIFS(더할 범위, 공정 범위, 공정, 주 범위, 주)로 구합니다. 줄 합계와 열 합계, 원자료 합계를 서로 맞춥니다.</p><p>시범: 대여표에서 「1반」과 「드릴」을 모두 만족하는 4, 6을 더해 10을 구했습니다.</p><p><b>부분합 기능과 SUMIFS는 원자료의 순서에 따라 결과가 달라질까요?</b></p></article>
-<article class="slide" hidden><small>12주 · 1차시</small><h3>비교할 것만 차트 원본으로</h3><p>두 주를 비교하려면 <b>단위와 기간의 길이</b>가 같아야 합니다. 차트 범위에는 항목 이름과 두 계열만 넣습니다. <b>합계 줄</b>을 넣으면 가장 큰 막대가 되어 다른 막대의 차이가 작아 보입니다.</p><p>시범: 공구별 사용 횟수 세 줄과 합계 줄이 있으면 공구 세 줄과 제목 줄만 고릅니다.</p><p><b>전주가 5일, 금주가 3일이면 합계를 바로 비교해도 될까요?</b></p></article>
-<article class="slide" hidden><small>13주 · 1차시</small><h3>범례와 축 이름이 원자료와 같게</h3><p>묶은 세로 막대 차트는 항목마다 두 계열을 나란히 보여 줍니다. <b>범례는 계열 이름, 가로축은 항목, 세로축은 값과 단위</b>입니다. 색이 무엇을 뜻하는지 범례로 알 수 있어야 합니다.</p><p>시범: 범례가 「계열1, 계열2」로 나와 원본 범위에 제목 줄을 넣으니 「4월, 5월」로 바뀌었습니다.</p><p><b>흑백으로 인쇄해도 두 계열을 구별할 수 있을까요?</b></p></article>
-<article class="slide" hidden><small>14주 · 1차시</small><h3>변화는 두 값과 차이로 말한다</h3><p>「많이 줄었다」가 아니라 <b>무엇이 얼마에서 얼마로, 얼마나</b> 바뀌었는지 씁니다. 막대 높이는 원자료의 셀과 맞춥니다. 차트는 변화를 보여 줄 뿐 <b>까닭까지 알려 주지 않으므로</b> 까닭은 확인할 일로 남깁니다.</p><p>시범: 드릴 사용은 40회(B4)에서 52회(C4)로 12회 늘었습니다. 까닭은 대여 기록을 더 봐야 합니다.</p><p><b>불량도 함께 늘었다면 어떤 기록을 더 보아야 할까요?</b></p></article>
-<article class="slide" hidden><small>15주 · 1차시</small><h3>새 줄이 집계와 차트까지 이어지게</h3><p>원자료에 줄을 더하면 <b>수식 범위 → 집계 → 차트</b> 순서로 확인합니다. 수식의 끝 행이 새 줄까지 가지 않으면 집계가 그대로입니다. 집계가 맞게 바뀌면 그 집계를 원본으로 쓰는 차트도 함께 바뀝니다.</p><p>시범: 20행에 줄을 더한 뒤 SUMIFS의 끝 행을 19에서 20으로 세 범위 모두 고쳤습니다.</p><p><b>세 범위 중 하나만 고치면 어떤 일이 생길까요?</b></p></article>
-<article class="slide" hidden><small>16주 · 1차시</small><h3>남의 파일은 수식과 범위를 눌러 본다</h3><p>값만 보지 말고 <b>합계 칸의 수식</b>과 <b>차트의 원본 범위</b>를 눌러 확인합니다. 잘못된 곳은 칸 주소와 함께 적어 알려 줍니다. 고친 뒤 저장하고 다시 열어 값이 남았는지 봅니다.</p><p>시범: 짝의 합계는 =SUM(D4:D8)인데 자료는 9행까지 있었습니다. 한 줄이 빠진 것을 알려 주었습니다.</p><p><b>고칠 곳을 말로만 전하면 무엇이 헷갈릴까요?</b></p></article><div class="controls"><button id="prev" type="button">이전 장</button><output id="position" aria-live="polite"></output><button id="next" type="button">다음 장</button></div></section>
-<section id="practice"><h2>주차별 연습</h2><p>학습지와 다른 예로 한 문항씩 풀어 보세요. 한 번 고르면 풀이가 나옵니다.</p><div class="practice-grid"><div class="quick" data-correct="0" data-explanation="둘째 기준이 날짜이므로 같은 품목 안에서 날짜순입니다."><small>9주 · 정렬</small><p><b>「품목, 그다음 날짜」로 정렬했다. 같은 품목 안의 순서는?</b></p><button type="button">날짜순</button><button type="button">수량순</button><p role="status"></p></div>
-<div class="quick" data-correct="1" data-explanation="넘긴 것은 초과이므로 3개는 들어가지 않습니다."><small>10주 · 조건</small><p><b>「불량이 3개를 넘긴」 기록에 들어가는 것은?</b></p><button type="button">3개</button><button type="button">4개</button><p role="status"></p></div>
-<div class="quick" data-correct="1" data-explanation="합계는 비교할 공정이 아니고 다른 막대를 작아 보이게 합니다."><small>12주 · 차트 범위</small><p><b>공정 네 줄과 합계 줄이 있다. 공정 비교 차트에 넣지 않을 줄은?</b></p><button type="button">제목 줄</button><button type="button">합계 줄</button><p role="status"></p></div>
-<div class="quick" data-correct="1" data-explanation="두 값과 차이를 밝혀야 원자료에서 확인할 수 있습니다."><small>14주 · 변화 설명</small><p><b>근거가 있는 설명은?</b></p><button type="button">도장이 크게 좋아졌다</button><button type="button">도장이 60개에서 75개로 15개 늘었다</button><p role="status"></p></div>
-<div class="quick" data-correct="0" data-explanation="차트가 그 집계 칸을 가리키는지 확인합니다."><small>15주 · 새 줄</small><p><b>집계는 바뀌었는데 차트가 그대로이다. 볼 곳은?</b></p><button type="button">차트의 원본 범위</button><button type="button">전표번호</button><p role="status"></p></div></div></section>
+<section id="slides"><h2>설명 슬라이드</h2><nav class="week-line" aria-label="주차 선택"><a href="prod-chart.html?w=9#slides">9주</a> <a href="prod-chart.html?w=10#slides">10주</a> <a href="prod-chart.html?w=11#slides">11주</a> <a href="prod-chart.html?w=12#slides">12주</a> <a href="prod-chart.html?w=13#slides">13주</a> <a href="prod-chart.html?w=14#slides">14주</a> <a href="prod-chart.html?w=15#slides">15주</a> <a href="prod-chart.html?w=16#slides">16주</a> <a href="prod-chart.html?w=17#slides">17주</a></nav><article class="slide"><small>9주 · 2차시</small><h3>첫째 기준 안에서 둘째 기준으로</h3><p>두 기준 정렬은 <b>첫째 기준으로 모은 뒤, 같은 값끼리 둘째 기준</b>으로 줄을 세웁니다. 범위는 표 전체를 잡아야 한 전표의 모든 열이 함께 움직입니다. 전표 하나를 정해 정렬 전후의 값을 비교합니다.</p><p>시범: 지역 → 학번순으로 정렬하면 같은 지역 학생이 모이고 그 안에서 학번이 작은 순서가 됩니다.</p><p><b>한 열만 골라 정렬하면 전표는 어떻게 될까요?</b></p><div class="steps">
+<b>자료 9 · 두 기준 정렬표</b>
+<p class="path">데이터 → 정렬 → 기준 추가</p>
+<table><tr><th scope="col">다른 자료</th><th scope="col">해 본 작업</th><th scope="col">확인 결과</th></tr><tr><td>덮개 3일, 축 1일, 덮개 2일</td><td>품목 → 날짜 오름차순</td><td>덮개 2일, 덮개 3일, 축 1일</td></tr></table>
+<p><b>짝과 확인</b>　날짜 열만 정렬하면 어떤 이상이 생길까요?</p>
+<p>품목·날짜순으로 정렬해 같은 전표의 열이 함께 이동했는지 본다. 유인물 7번에 근거를 남기고 파일 과제 1번에 옮기세요.</p>
+<nav aria-label="9주 활동">
+<a href="handout/w09.html">9주 유인물</a><a href="files/prod-chart.xlsx" download>시작 엑셀 파일</a><a href="#exam">P2 시험형 실습</a>
+<a href="#quick-9">확인 연습</a><a href="handout/m2-plus.html">보충지 2</a>
+<a href="index.html?study=19">배우기 · Ⅵ. 제3작업</a><a href="#assignment">파일 과제</a>
+</nav></div></article>
+<article class="slide" hidden><small>10주 · 2차시</small><h3>조건의 말을 부등호로 바꾼다</h3><p>「넘긴」은 <b>초과(>)</b>, 「이상」은 <b>>=</b>입니다. 조건과 <b>딱 같은 값</b>이 들어갔는지 확인합니다. 걸러진 첫 행과 마지막 행을 원자료에서 찾아 맞춥니다.</p><p>시범: 온도가 80을 넘긴 기록을 거르니 81, 85가 나왔습니다. 80인 줄은 나오지 않아야 합니다.</p><p><b>걸러진 줄이 없으면 조건이 틀린 것일까요?</b></p><div class="steps">
+<b>자료 10 · 조건 필터와 근거 행</b>
+<p class="path">데이터 → 필터 → 숫자 필터 → 보다 큼</p>
+<table><tr><th scope="col">다른 자료</th><th scope="col">해 본 작업</th><th scope="col">확인 결과</th></tr><tr><td>기준 2개 초과, 기록 1·2·3</td><td>숫자 필터에서 &gt;2 선택</td><td>3개인 전표 한 건만 남음</td></tr></table>
+<p><b>짝과 확인</b>　조건을 ‘5개 이상’으로 바꾸면 어느 전표가 더 보일까요?</p>
+<p>첫 행과 마지막 행을 원자료에서 대조한다. 유인물 7번에 근거를 남기고 파일 과제 2번에 옮기세요.</p>
+<nav aria-label="10주 활동">
+<a href="handout/w10.html">10주 유인물</a><a href="files/prod-chart.xlsx" download>시작 엑셀 파일</a><a href="#exam">P2 시험형 실습</a>
+<a href="#quick-10">확인 연습</a><a href="handout/m2-plus.html">보충지 2</a>
+<a href="index.html?study=17">배우기 · Ⅴ. 제2작업</a><a href="#assignment">파일 과제</a>
+</nav></div></article>
+<article class="slide" hidden><small>11주 · 2차시</small><h3>조건 두 개로 한 칸을 채운다</h3><p>집계표의 한 칸은 <b>줄의 공정과 열의 주</b>를 모두 만족하는 실적의 합입니다. =SUMIFS(더할 범위, 공정 범위, 공정, 주 범위, 주)로 구합니다. 줄 합계와 열 합계, 원자료 합계를 서로 맞춥니다.</p><p>시범: 대여표에서 「1반」과 「드릴」을 모두 만족하는 4, 6을 더해 10을 구했습니다.</p><p><b>부분합 기능과 SUMIFS는 원자료의 순서에 따라 결과가 달라질까요?</b></p><div class="steps">
+<b>자료 11 · 공정별 집계·검산표</b>
+<p class="path">집계 시트 → B4 선택 → SUMIFS</p>
+<table><tr><th scope="col">다른 자료</th><th scope="col">해 본 작업</th><th scope="col">확인 결과</th></tr><tr><td>검사 전주 20·30, 금주 25</td><td>검사와 전주를 함께 적용</td><td>20 + 30 = 50개</td></tr></table>
+<p><b>짝과 확인</b>　공정만 조건으로 걸면 전주 절단에 어떤 값까지 섞일까요?</p>
+<p>전체 합계와 그룹 합계의 합을 비교한다. 유인물 7번에 근거를 남기고 파일 과제 3번에 옮기세요.</p>
+<nav aria-label="11주 활동">
+<a href="handout/w11.html">11주 유인물</a><a href="files/prod-chart.xlsx" download>시작 엑셀 파일</a><a href="#exam">P2 시험형 실습</a>
+<a href="#quick-11">확인 연습</a><a href="handout/m2-plus.html">보충지 2</a>
+<a href="index.html?study=18">배우기 · Ⅵ. 제3작업</a><a href="#assignment">파일 과제</a>
+</nav></div></article>
+<article class="slide" hidden><small>12주 · 2차시</small><h3>비교할 것만 차트 원본으로</h3><p>두 주를 비교하려면 <b>단위와 기간의 길이</b>가 같아야 합니다. 차트 범위에는 항목 이름과 두 계열만 넣습니다. <b>합계 줄</b>을 넣으면 가장 큰 막대가 되어 다른 막대의 차이가 작아 보입니다.</p><p>시범: 공구별 사용 횟수 세 줄과 합계 줄이 있으면 공구 세 줄과 제목 줄만 고릅니다.</p><p><b>전주가 5일, 금주가 3일이면 합계를 바로 비교해도 될까요?</b></p><div class="steps">
+<b>자료 12 · 주간 비교용 원본 표</b>
+<p class="path">집계 시트 → 범위 선택 → 삽입</p>
+<table><tr><th scope="col">다른 자료</th><th scope="col">해 본 작업</th><th scope="col">확인 결과</th></tr><tr><td>검사 2개 조의 두 달 실적</td><td>한 줄 머리글과 두 조 선택</td><td>비교할 막대는 2 × 2 = 4개</td></tr></table>
+<p><b>짝과 확인</b>　금주가 3일뿐이라면 두 주를 무엇으로 비교하면 좋을까요?</p>
+<p>합계 행을 제외한 차트 원본 범위를 표시한다. 유인물 7번에 근거를 남기고 파일 과제 4번에 옮기세요.</p>
+<nav aria-label="12주 활동">
+<a href="handout/w12.html">12주 유인물</a><a href="files/prod-chart.xlsx" download>시작 엑셀 파일</a><a href="#exam">P2 시험형 실습</a>
+<a href="#quick-12">확인 연습</a><a href="handout/m2-plus.html">보충지 2</a>
+<a href="index.html?study=21">배우기 · Ⅶ. 제4작업 그래프</a><a href="#assignment">파일 과제</a>
+</nav></div></article>
+<article class="slide" hidden><small>13주 · 2차시</small><h3>범례와 축 이름이 원자료와 같게</h3><p>묶은 세로 막대 차트는 항목마다 두 계열을 나란히 보여 줍니다. <b>범례는 계열 이름, 가로축은 항목, 세로축은 값과 단위</b>입니다. 색이 무엇을 뜻하는지 범례로 알 수 있어야 합니다.</p><p>시범: 범례가 「계열1, 계열2」로 나와 원본 범위에 제목 줄을 넣으니 「4월, 5월」로 바뀌었습니다.</p><p><b>흑백으로 인쇄해도 두 계열을 구별할 수 있을까요?</b></p><div class="steps">
+<b>자료 13 · 두 계열 비교 차트</b>
+<p class="path">삽입 → 세로 막대형 → 묶은 세로 막대형</p>
+<table><tr><th scope="col">다른 자료</th><th scope="col">해 본 작업</th><th scope="col">확인 결과</th></tr><tr><td>포장 A조·B조의 월·화 실적</td><td>가로축에 두 조를 놓기</td><td>월·화 두 막대씩 표시</td></tr></table>
+<p><b>짝과 확인</b>　복사본을 흑백으로 출력해도 두 주를 구분하려면 어떻게 할까요?</p>
+<p>범례·축 제목과 원자료의 항목 이름을 맞춘다. 유인물 7번에 근거를 남기고 파일 과제 5번에 옮기세요.</p>
+<nav aria-label="13주 활동">
+<a href="handout/w13.html">13주 유인물</a><a href="files/prod-chart.xlsx" download>시작 엑셀 파일</a><a href="#exam">P2 시험형 실습</a>
+<a href="#quick-13">확인 연습</a><a href="handout/m2-plus.html">보충지 2</a>
+<a href="index.html?study=21">배우기 · Ⅶ. 제4작업 그래프</a><a href="#assignment">파일 과제</a>
+</nav></div></article>
+<article class="slide" hidden><small>14주 · 2차시</small><h3>변화는 두 값과 차이로 말한다</h3><p>「많이 줄었다」가 아니라 <b>무엇이 얼마에서 얼마로, 얼마나</b> 바뀌었는지 씁니다. 막대 높이는 원자료의 셀과 맞춥니다. 차트는 변화를 보여 줄 뿐 <b>까닭까지 알려 주지 않으므로</b> 까닭은 확인할 일로 남깁니다.</p><p>시범: 드릴 사용은 40회(B4)에서 52회(C4)로 12회 늘었습니다. 까닭은 대여 기록을 더 봐야 합니다.</p><p><b>불량도 함께 늘었다면 어떤 기록을 더 보아야 할까요?</b></p><div class="steps">
+<b>자료 14 · 수치 근거가 붙은 차트</b>
+<p class="path">막대 선택 → 차트 요소 → 데이터 레이블</p>
+<table><tr><th scope="col">다른 자료</th><th scope="col">해 본 작업</th><th scope="col">확인 결과</th></tr><tr><td>검사 B8 60, C8 52</td><td>52 − 60 = −8</td><td>검사 실적 8개 감소</td></tr></table>
+<p><b>짝과 확인</b>　이 차트만으로 설비가 멈췄다고 결론 내릴 수 있을까요?</p>
+<p>해당 막대의 값을 원자료 두 셀과 대조해 설명한다. 유인물 7번에 근거를 남기고 파일 과제 6번에 옮기세요.</p>
+<nav aria-label="14주 활동">
+<a href="handout/w14.html">14주 유인물</a><a href="files/prod-chart.xlsx" download>시작 엑셀 파일</a><a href="#exam">P2 시험형 실습</a>
+<a href="#quick-14">확인 연습</a><a href="handout/m2-plus.html">보충지 2</a>
+<a href="index.html?study=24">배우기 · Ⅶ. 제4작업 그래프</a><a href="#assignment">파일 과제</a>
+</nav></div></article>
+<article class="slide" hidden><small>15주 · 2차시</small><h3>새 줄이 집계와 차트까지 이어지게</h3><p>원자료에 줄을 더하면 <b>수식 범위 → 집계 → 차트</b> 순서로 확인합니다. 수식의 끝 행이 새 줄까지 가지 않으면 집계가 그대로입니다. 집계가 맞게 바뀌면 그 집계를 원본으로 쓰는 차트도 함께 바뀝니다.</p><p>시범: 20행에 줄을 더한 뒤 SUMIFS의 끝 행을 19에서 20으로 세 범위 모두 고쳤습니다.</p><p><b>세 범위 중 하나만 고치면 어떤 일이 생길까요?</b></p><div class="steps">
+<b>자료 15 · 추가 입력 전후 비교 파일</b>
+<p class="path">전표 16행 → 집계 수식 → 원본 범위 확인</p>
+<table><tr><th scope="col">다른 자료</th><th scope="col">해 본 작업</th><th scope="col">확인 결과</th></tr><tr><td>17행에 포장 12개 추가</td><td>세 범위 모두 16 → 17행</td><td>포장 실적 90 → 102개</td></tr></table>
+<p><b>짝과 확인</b>　전표가 늘어도 차트의 집계 범위가 같은 까닭은 무엇인가요?</p>
+<p>차트가 새 집계를 반영하는지 확인한다. 유인물 7번에 근거를 남기고 파일 과제 7번에 옮기세요.</p>
+<nav aria-label="15주 활동">
+<a href="handout/w15.html">15주 유인물</a><a href="files/prod-chart.xlsx" download>시작 엑셀 파일</a><a href="#exam">P2 시험형 실습</a>
+<a href="#quick-15">확인 연습</a><a href="handout/m2-plus.html">보충지 2</a>
+<a href="index.html?study=21">배우기 · Ⅶ. 제4작업 그래프</a><a href="#assignment">파일 과제</a>
+</nav></div></article>
+<article class="slide" hidden><small>16주 · 2차시</small><h3>남의 파일은 수식과 범위를 눌러 본다</h3><p>값만 보지 말고 <b>합계 칸의 수식</b>과 <b>차트의 원본 범위</b>를 눌러 확인합니다. 잘못된 곳은 칸 주소와 함께 적어 알려 줍니다. 고친 뒤 저장하고 다시 열어 값이 남았는지 봅니다.</p><p>시범: 짝의 합계는 =SUM(D4:D8)인데 자료는 9행까지 있었습니다. 한 줄이 빠진 것을 알려 주었습니다.</p><p><b>고칠 곳을 말로만 전하면 무엇이 헷갈릴까요?</b></p><div class="steps">
+<b>자료 16 · 차트·검산 셀이 있는 최종 엑셀</b>
+<p class="path">수식 입력줄 → 차트 디자인 → 데이터 선택</p>
+<table><tr><th scope="col">다른 자료</th><th scope="col">해 본 작업</th><th scope="col">확인 결과</th></tr><tr><td>포장 수량 30·40·50개</td><td>끝 행을 1줄 더 포함</td><td>합계 70 → 120개</td></tr></table>
+<p><b>짝과 확인</b>　15주 전체 실적과 다른 이유를 전표 번호로 설명하세요.</p>
+<p>지적받은 항목을 수정하고 저장 파일을 다시 연다. 유인물 7번에 근거를 남기고 파일 과제 8번에 옮기세요.</p>
+<nav aria-label="16주 활동">
+<a href="handout/w16.html">16주 유인물</a><a href="files/prod-chart.xlsx" download>시작 엑셀 파일</a><a href="#exam">P2 시험형 실습</a>
+<a href="#quick-16">확인 연습</a><a href="handout/m2-plus.html">보충지 2</a>
+<a href="index.html?study=26">배우기 · Ⅷ. 마무리</a><a href="#assignment">파일 과제</a>
+</nav></div></article><article class="slide"><small>17주 · 2차시</small><h3>새 라인 한 막대를 전표로 검산하기</h3>
+<p>16주에 확인한 집계 양식을 <b>다른 이름으로 저장</b>합니다. 새라인 시트에서 전표 8건을 복사해 전표 시트 A4:G11에 값으로 붙입니다. 12~16행에 남은 옛 전표를 지우고 집계 수식이 새 범위를 읽는지 봅니다.</p>
+<p>시범 · 포장 라인의 금주 전표 두 장이 48개와 35개라면 빈 셀에서 독립적으로 48+35를 계산합니다. 막대와 83개가 일치해야 합니다. 집계 셀을 그대로 참조하면 누락을 발견할 수 없습니다.</p>
+<p><b>막대와 합계가 일치해도 옛 전표가 섞였는지 어떤 번호로 확인할까요?</b></p><div class="steps">
+<b>자료 17 · 새 라인 분석 엑셀과 검산 셀</b>
+<p class="path">다른 이름으로 저장 → 전표 교체 → 집계 검산</p>
+<table><tr><th scope="col">다른 자료</th><th scope="col">해 본 작업</th><th scope="col">확인 결과</th></tr><tr><td>검사 전표 L02 60, L05 80</td><td>독립 셀에 =60+80</td><td>검사 막대 140개와 일치</td></tr></table>
+<p><b>짝과 확인</b>　전표를 바꾸고도 예전 J번호가 보이면 어떤 조치를 할까요?</p>
+<p>새라인 시트의 K01~K08을 사본에 옮기고 남은 J 전표를 지운 뒤 한 막대를 독립 검산합니다. 유인물 7번에 근거를 남기고 파일 과제 9번에 옮기세요.</p>
+<nav aria-label="17주 활동">
+<a href="handout/w17.html">17주 유인물</a><a href="files/prod-chart.xlsx" download>시작 엑셀 파일</a><a href="#exam">P2 시험형 실습</a>
+<a href="#quick-17">확인 연습</a><a href="handout/m2-plus.html">보충지 2</a>
+<a href="index.html?study=26">배우기 · Ⅷ. 마무리</a><a href="#assignment">파일 과제</a>
+</nav></div></article><div class="controls"><button id="prev" type="button">이전 장</button><output id="position" aria-live="polite"></output><button id="next" type="button">다음 장</button></div></section>
+<section id="practice"><h2>주차별 연습</h2><p>학습지와 다른 예로 한 문항씩 풀어 보세요. 한 번 고르면 풀이가 나옵니다.</p><div class="practice-grid"><div class="quick" id="quick-9" data-correct="0" data-explanation="둘째 기준이 날짜이므로 같은 품목 안에서 날짜순입니다."><small>9주 · 정렬</small><p><b>「품목, 그다음 날짜」로 정렬했다. 같은 품목 안의 순서는?</b></p><button type="button">날짜순</button><button type="button">수량순</button><p role="status"></p><nav><a href="prod-chart.html?w=9#slides">9주 설명</a><a href="handout/w09.html">9주 유인물</a></nav></div>
+<div class="quick" id="quick-10" data-correct="1" data-explanation="넘긴 것은 초과이므로 3개는 들어가지 않습니다."><small>10주 · 조건</small><p><b>「불량이 3개를 넘긴」 기록에 들어가는 것은?</b></p><button type="button">3개</button><button type="button">4개</button><p role="status"></p><nav><a href="prod-chart.html?w=10#slides">10주 설명</a><a href="handout/w10.html">10주 유인물</a></nav></div>
+<div class="quick" id="quick-11" data-correct="1" data-explanation="SUMIFS에서 교대와 공정의 범위를 각각 지정합니다."><small>11주 · 조건 두 개</small><p><b>야간이면서 검사인 실적만 합산하려면?</b></p><button type="button">실적 열만 더하기</button><button type="button">교대와 공정 두 조건 넣기</button><p role="status"></p><nav><a href="prod-chart.html?w=11#slides">11주 설명</a><a href="handout/w11.html">11주 유인물</a></nav></div>
+<div class="quick" id="quick-12" data-correct="1" data-explanation="합계는 비교할 공정이 아니고 다른 막대를 작아 보이게 합니다."><small>12주 · 차트 범위</small><p><b>공정 네 줄과 합계 줄이 있다. 공정 비교 차트에 넣지 않을 줄은?</b></p><button type="button">제목 줄</button><button type="button">합계 줄</button><p role="status"></p><nav><a href="prod-chart.html?w=12#slides">12주 설명</a><a href="handout/w12.html">12주 유인물</a></nav></div>
+<div class="quick" id="quick-13" data-correct="0" data-explanation="가로축에 두 공정을 놓고 요일별 막대를 두 개씩 그립니다."><small>13주 · 두 계열 차트</small><p><b>절단과 포장의 월·화 실적을 비교합니다. 범례가 가리키는 것은?</b></p><button type="button">월과 화</button><button type="button">절단과 포장</button><p role="status"></p><nav><a href="prod-chart.html?w=13#slides">13주 설명</a><a href="handout/w13.html">13주 유인물</a></nav></div>
+<div class="quick" id="quick-14" data-correct="1" data-explanation="두 값과 차이를 밝혀야 원자료에서 확인할 수 있습니다."><small>14주 · 변화 설명</small><p><b>근거가 있는 설명은?</b></p><button type="button">도장이 크게 좋아졌다</button><button type="button">도장이 60개에서 75개로 15개 늘었다</button><p role="status"></p><nav><a href="prod-chart.html?w=14#slides">14주 설명</a><a href="handout/w14.html">14주 유인물</a></nav></div>
+<div class="quick" id="quick-15" data-correct="0" data-explanation="차트가 그 집계 칸을 가리키는지 확인합니다."><small>15주 · 새 줄</small><p><b>집계는 바뀌었는데 차트가 그대로이다. 볼 곳은?</b></p><button type="button">차트의 원본 범위</button><button type="button">전표번호</button><p role="status"></p><nav><a href="prod-chart.html?w=15#slides">15주 설명</a><a href="handout/w15.html">15주 유인물</a></nav></div>
+<div class="quick" id="quick-16" data-correct="1" data-explanation="합계 범위의 마지막 행을 확인합니다."><small>16주 · 범위 확인</small><p><b>자료가 C4:C9인데 합계가 =SUM(C4:C8)입니다. 빠진 곳은?</b></p><button type="button">C4</button><button type="button">C9</button><p role="status"></p><nav><a href="prod-chart.html?w=16#slides">16주 설명</a><a href="handout/w16.html">16주 유인물</a></nav></div>
+<div class="quick" id="quick-17" data-correct="0" data-explanation="원래 전표의 두 수를 따로 더해 막대와 대조합니다."><small>17주 · 새 라인 검산</small><p><b>검사 전표 두 건이 73개와 39개일 때 검사 막대의 값은?</b></p><button type="button">112개</button><button type="button">102개</button><p role="status"></p><nav><a href="prod-chart.html?w=17#slides">17주 설명</a><a href="handout/w17.html">17주 유인물</a></nav></div></div></section>
 <section id="worksheet"><h2>두 주 실적 집계와 차트 학습지</h2><p class="paper">ITQ 엑셀 3~5차시 · 9~17주　반 ______　번호 ______　이름 ____________</p><div class="model"><div class="tables"><table class=""><caption>㉮ 전표 시트 · 4~9행</caption><thead><tr><th>행</th><th>전표</th><th>날짜</th><th>주</th><th>공정</th><th>품목</th><th>실적</th><th>불량</th></tr></thead><tbody><tr><td>4</td><td>J01</td><td>6/8</td><td>전주</td><td>용접</td><td>커버</td><td>140</td><td>6</td></tr><tr><td>5</td><td>J02</td><td>6/7</td><td>전주</td><td>절단</td><td>브래킷</td><td>200</td><td>3</td></tr><tr><td>6</td><td>J03</td><td>6/10</td><td>전주</td><td>조립</td><td>커버</td><td>90</td><td>2</td></tr><tr><td>7</td><td>J04</td><td>6/9</td><td>전주</td><td>절단</td><td>커버</td><td>180</td><td>7</td></tr><tr><td>8</td><td>J05</td><td>6/7</td><td>전주</td><td>조립</td><td>브래킷</td><td>110</td><td>1</td></tr><tr><td>9</td><td>J06</td><td>6/11</td><td>전주</td><td>용접</td><td>브래킷</td><td>130</td><td>8</td></tr></tbody></table><table class=""><caption>전표 시트 · 10~15행</caption><thead><tr><th>행</th><th>전표</th><th>날짜</th><th>주</th><th>공정</th><th>품목</th><th>실적</th><th>불량</th></tr></thead><tbody><tr><td>10</td><td>J07</td><td>6/14</td><td>금주</td><td>절단</td><td>브래킷</td><td>210</td><td>4</td></tr><tr><td>11</td><td>J08</td><td>6/16</td><td>금주</td><td>용접</td><td>커버</td><td>100</td><td>9</td></tr><tr><td>12</td><td>J09</td><td>6/15</td><td>금주</td><td>조립</td><td>커버</td><td>95</td><td>2</td></tr><tr><td>13</td><td>J10</td><td>6/17</td><td>금주</td><td>절단</td><td>커버</td><td>190</td><td>5</td></tr><tr><td>14</td><td>J11</td><td>6/18</td><td>금주</td><td>조립</td><td>브래킷</td><td>115</td><td>3</td></tr><tr><td>15</td><td>J12</td><td>6/14</td><td>금주</td><td>용접</td><td>브래킷</td><td>120</td><td>6</td></tr></tbody></table></div><div class="tables"><div><p><b>㉯ 짝이 만든 파일(16주)</b> 합계 B7 =SUM(B4:B5), C7 =SUM(C4:C5)</p><svg viewBox="0 0 330 170" role="img" aria-label="짝이 만든 두 계열 세로 막대 차트. 절단, 용접, 조립 옆에 합계 막대가 함께 있고 합계는 전주 650, 금주 620이다." class="bar"><rect x=".5" y=".5" width="329" height="169" fill="#fff" stroke="#a7b4b8"/><text x="165.0" y="14" font-size="11" font-weight="700" text-anchor="middle" fill="#153546">공정별 실적</text><path d="M46 130H322" stroke="#153546"/><text x="42" y="133.5" font-size="9.5" text-anchor="end" fill="#153546">0</text><path d="M46 103.5H322" stroke="#d5dde0"/><text x="42" y="107" font-size="9.5" text-anchor="end" fill="#153546">250</text><path d="M46 77H322" stroke="#d5dde0"/><text x="42" y="80.5" font-size="9.5" text-anchor="end" fill="#153546">500</text><path d="M46 50.5H322" stroke="#d5dde0"/><text x="42" y="54" font-size="9.5" text-anchor="end" fill="#153546">750</text><rect x="54" y="89.72" width="22" height="40.28" fill="#9db9c4"/><text x="65" y="86.72" font-size="8.5" text-anchor="middle" fill="#153546">380</text><rect x="78" y="87.6" width="22" height="42.4" fill="#1d5a73"/><text x="89" y="84.6" font-size="8.5" text-anchor="middle" fill="#153546">400</text><text x="77" y="143" font-size="10.5" text-anchor="middle" fill="#153546">절단</text><rect x="122" y="101.38" width="22" height="28.62" fill="#9db9c4"/><text x="133" y="98.38" font-size="8.5" text-anchor="middle" fill="#153546">270</text><rect x="146" y="106.68" width="22" height="23.32" fill="#1d5a73"/><text x="157" y="103.68" font-size="8.5" text-anchor="middle" fill="#153546">220</text><text x="145" y="143" font-size="10.5" text-anchor="middle" fill="#153546">용접</text><rect x="190" y="108.8" width="22" height="21.2" fill="#9db9c4"/><text x="201" y="105.8" font-size="8.5" text-anchor="middle" fill="#153546">200</text><rect x="214" y="107.74" width="22" height="22.26" fill="#1d5a73"/><text x="225" y="104.74" font-size="8.5" text-anchor="middle" fill="#153546">210</text><text x="213" y="143" font-size="10.5" text-anchor="middle" fill="#153546">조립</text><rect x="258" y="61.1" width="22" height="68.9" fill="#9db9c4"/><text x="269" y="58.1" font-size="8.5" text-anchor="middle" fill="#153546">650</text><rect x="282" y="64.28" width="22" height="65.72" fill="#1d5a73"/><text x="293" y="61.28" font-size="8.5" text-anchor="middle" fill="#153546">620</text><text x="281" y="143" font-size="10.5" text-anchor="middle" fill="#153546">합계</text><text x="13" y="85.0" font-size="10" text-anchor="middle" fill="#153546" transform="rotate(-90 13 85.0)">실적(개)</text><rect x="110" y="154" width="10" height="9" fill="#9db9c4"/><text x="124" y="162" font-size="10" fill="#153546">전주</text><rect x="170" y="154" width="10" height="9" fill="#1d5a73"/><text x="184" y="162" font-size="10" fill="#153546">금주</text></svg></div><div><table class=""><caption>㉰ 새 라인 전표(17주)</caption><thead><tr><th>전표</th><th>주</th><th>공정</th><th>실적</th></tr></thead><tbody><tr><td>K01</td><td>전주</td><td>절단</td><td>160</td></tr><tr><td>K02</td><td>전주</td><td>용접</td><td>120</td></tr><tr><td>K03</td><td>전주</td><td>조립</td><td>100</td></tr><tr><td>K04</td><td>전주</td><td>용접</td><td>90</td></tr><tr><td>K05</td><td>금주</td><td>절단</td><td>170</td></tr><tr><td>K06</td><td>금주</td><td>용접</td><td>130</td></tr><tr><td>K07</td><td>금주</td><td>조립</td><td>85</td></tr><tr><td>K08</td><td>금주</td><td>용접</td><td>95</td></tr></tbody></table><p><b>15주에 더할 줄</b> 16행 J13 · 6/18 · 금주 · 용접 · 커버 · 45 · 1</p></div></div></div>
 <div class="task-row"><b>9주 · 두 기준 정렬</b><p>품목, 날짜순(오름차순)으로 정렬했을 때 첫 전표와 마지막 전표를 쓰고, J06의 다른 열이 함께 움직였는지 확인하세요.</p><div class="write"></div><div class="write"></div></div>
 <div class="task-row"><b>10주 · 조건 필터</b><p>불량이 5개를 넘긴 전표를 모두 쓰고, 정렬한 순서에서 첫 행과 마지막 행을 원자료와 대조하세요.</p><div class="write"></div><div class="write"></div></div>
@@ -41,7 +141,14 @@
 <div class="task-row"><b>16주 · 짝 파일 점검</b><p>㉯에서 잘못된 곳 두 가지를 칸 주소와 함께 쓰고 고친 값을 쓰세요.</p><div class="write"></div><div class="write"></div></div>
 <div class="task-row"><b>17주 · 새 라인 분석</b><p>㉰로 바꾼 집계의 공정별 전주·금주 값을 쓰고, 막대 하나를 골라 원자료 전표로 검산하세요.</p><div class="write"></div><div class="write"></div></div>
 <button id="print" type="button">빈 학습지 A4 인쇄</button></section>
-<section id="assignment"><h2>개인 파일 과제 · 차트와 검산 셀이 있는 파일</h2><a href="#worksheet">학습지의 자료 다시 보기</a><div class="handout"><p>집계 시트의 노란 칸과 차트를 완성하고 반_번호_이름_실적차트_v2.xlsx 처럼 새 이름으로 저장하세요. 주마다 같은 파일을 이어서 고칩니다. <b>완성한 엑셀과 아래 답안 파일 두 개</b>를 함께 냅니다.</p><a class="download" href="files/prod-chart.xlsx" download="엑셀_두주실적차트_v1.xlsx">두 주 실적 엑셀 내려받기</a></div><form id="answer" data-tool="prodchart" data-task="ITQ 엑셀 3~5차시 · 정렬·집계 결과를 차트로 설명하기"><div class="identity"><label>반<input name="cls" maxlength="40" required></label><label>번호<input name="num" maxlength="20" required></label><label>이름<input name="student" maxlength="40" required></label></div>
+<section id="exam" class="screen"><h2>P2 포장 라인 · 시험형 연습 20분</h2>
+<p>한글 수업에서 본 3월 8일과 9일의 포장 기록을 사용합니다. 먼저 시작 파일을 열고 완성 예제는 검산을 마친 뒤 확인하세요.</p>
+<p><a class="download" href="files/P2-start_v2.xlsx" download>연습 시작 파일</a>　<a class="download" href="files/P2-finish_v2.xlsx" download>완성 예제</a>　<a href="https://hongyul67-cpu.github.io/itq-hangul/files/production-sample.hwp">한글 생산 기록과 대조</a></p>
+<ol><li>입력과 계산 6분 · 생산에서 불량을 빼 E6에 양품을 구하고 E7까지 채웁니다. 8행에 세 열의 합계를 구합니다.</li>
+<li>조건 확인 4분 · 사본의 B5:E7에 필터를 걸어 불량이 5개를 넘는 날짜를 기록한 뒤 필터를 해제합니다.</li>
+<li>집계 검산 4분 · C10에 양품 증감을 계산합니다. C14에 생산 합계에서 불량과 양품 합계를 뺀 값을 구하고 0인지 봅니다.</li>
+<li>그래프 6분 · 작업일과 양품 열로 세로 막대를 만들고 두 날짜를 표시합니다. 한글 보고서의 증감과 대조한 다음 사본을 저장하세요.</li></ol>
+<p>추가 연습 · 컴퓨터활용능력 수업에서는 사본의 9일 불량을 7개로 바꿔 양품 합계와 막대가 함께 변하는지 봅니다.</p></section><section id="assignment"><h2>개인 파일 과제 · 차트와 검산 셀이 있는 파일</h2><a href="#worksheet">학습지의 자료 다시 보기</a><div class="handout"><p>집계 시트의 노란 칸과 차트를 완성하고 반_번호_이름_실적차트_v2.xlsx 처럼 새 이름으로 저장하세요. 주마다 같은 파일을 이어서 고칩니다. <b>완성한 엑셀과 아래 답안 파일 두 개</b>를 함께 냅니다.</p><a class="download" href="files/prod-chart.xlsx" download="엑셀_두주실적차트_v1.xlsx">두 주 실적 엑셀 내려받기</a></div><p>유인물 7번의 근거를 매주 같은 이름의 답안 칸에 적습니다. 17주에 아래 답안 파일과 편집 가능한 엑셀 원본을 함께 냅니다.</p><form id="answer" data-tool="prodchart" data-task="ITQ 엑셀 3~5차시 · 정렬·집계 결과를 차트로 설명하기"><div class="identity"><label>반<input name="cls" maxlength="40" required></label><label>번호<input name="num" maxlength="20" required></label><label>이름<input name="student" maxlength="40" required></label></div>
 <label>9주 · 두 기준 정렬<textarea name="part1" placeholder="첫·마지막 전표와 J06의 날짜·공정·실적을 쓰세요." maxlength="400" required></textarea></label>
 <label>10주 · 조건 필터<textarea name="part2" placeholder="걸러진 전표, 첫·마지막 행의 불량 수, 빠진 경계값을 쓰세요." maxlength="400" required></textarea></label>
 <label>11주 · 공정별 집계<textarea name="part3" placeholder="B4의 수식, 공정별 두 주 합, 검산식을 쓰세요." maxlength="600" required></textarea></label>
@@ -65,7 +172,8 @@ function showSlide(index) {
 }
 prev.addEventListener('click', () => showSlide(current - 1));
 next.addEventListener('click', () => showSlide(current + 1));
-showSlide(0);
+const requestedWeek = Number(new URLSearchParams(location.search).get('w'));
+showSlide(Number.isInteger(requestedWeek) && requestedWeek >= 9 && requestedWeek <= 17 ? requestedWeek - 9 : 0);
 
 document.querySelectorAll('.quick').forEach(card => {
   const choices = card.querySelectorAll('button');
@@ -110,4 +218,5 @@ form.addEventListener('submit', event => {
   document.querySelector('#status').textContent = '답안 파일을 내려받았습니다. 선생님이 안내한 곳에 제출하세요.';
 });</script>
 <script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script>
-</body></html>
+<script src="https://hongyul67-cpu.github.io/links/lesson-nav.js" defer></script>
+<p class="screen">같은 생산 기록 이어 쓰기　<a href="https://hongyul67-cpu.github.io/links-master/semester/itq-hangul.html">ITQ 한글</a> · <a href="https://hongyul67-cpu.github.io/links-master/semester/computer-1.html">컴퓨터활용능력 1급</a> · <a href="https://hongyul67-cpu.github.io/links-master/semester/computer-2.html">컴퓨터활용능력 2급</a></p></body></html>
