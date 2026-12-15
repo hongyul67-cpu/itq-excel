@@ -1142,6 +1142,7 @@ span.gi-veil{display:inline-block}
 .ps-root .gi-qlock{display:none!important}
 </style>
 <script src="lesson.js"></script>
+<script src="slide-materials.js"></script>
 <script src="https://hongyul67-cpu.github.io/links/board-pro.js"></script>
 <script>
 /* 선생님용 입구 — 학생용 화면은 그대로 두고, 교실 앞에 띄울 슬라이드만 따로 연다. */
@@ -1200,7 +1201,7 @@ span.gi-veil{display:inline-block}
                 run:{ kind:'blank' } });
     BoardPro.open({
       title:'📽️ ITQ 엑셀 · 수업 슬라이드',
-      sub:'요점 → <b>발문</b> → 퀴즈 → 정답을 하나씩 엽니다. 화면 어디든 바로 판서됩니다.<br>요점 속 <b>파란 빈칸</b>은 눌러야 답이 보입니다.',
+      sub:'표와 그림을 보고 설명한 뒤 <b>같이 복습하자</b>와 이 장의 활동지를 엽니다. 형성평가는 단원 끝에 엽니다. 화면 어디든 바로 판서됩니다.<br>요점 속 <b>파란 빈칸</b>은 눌러야 답이 보입니다.',
       menu: menu,
       /* 그림 — figs.js 에 같은 키가 있으면 그것(배우기와 같은 그림), 없으면 lesson.js 의 옛 그림(old 가 있으면 그 키).
          figq:1 인 장은 빈칸·퀴즈 정답이 되는 이름표를 ? 로 가린다 */
@@ -1228,13 +1229,19 @@ span.gi-veil{display:inline-block}
   read.type='button';
   read.className='btn btn-primary';
   read.textContent='이번 수업 슬라이드 열기';
-  read.addEventListener('click',()=>document.querySelector('#openBoard').click());
+  read.addEventListener('click',()=>{location.href='index.html?bp-slide=itqx-'+pick;});
   notice.append(name,read);
   document.querySelector('#view').before(notice);
   const selectLearn=document.querySelector('[data-view="learn"]');
   selectLearn.addEventListener('click',()=>notice.hidden=false);
   document.querySelectorAll('.tab:not([data-view="learn"])').forEach(tab=>tab.addEventListener('click',()=>notice.hidden=true));
   window.addEventListener('load',()=>notice.scrollIntoView({block:'center'}),{once:true});
+})();
+</script>
+<script>
+(function(){
+ const q=new URLSearchParams(location.search);
+ if(q.has('bp-slide')||q.has('bp-sheet'))document.getElementById('openBoard').click();
 })();
 </script>
 </body>
