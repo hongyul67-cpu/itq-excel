@@ -203,13 +203,13 @@ var FIGS = (function () {
       s += t(360, 26, '직접 입력 ✗', { a: 'm', b: 1, size: 16, c: C.red });
       s += line(240, 14, 240, 216, { c: C.grayM, w: 1.4, dash: '6 5' });
       /* 왼쪽 */
-      ['500W/h', '450W/h', '550W/h'].forEach(function (v, i) { s += cellT(60, 44 + i * 28, 120, 28, v, { a: 'e', lc: C.ink }); });
-      s += cellT(60, 128, 120, 28, '1,500W/h', { a: 'e', lc: C.ink, b: 1, fill: C.greenL });
+      ['500개', '450개', '550개'].forEach(function (v, i) { s += cellT(60, 44 + i * 28, 120, 28, v, { a: 'e', lc: C.ink }); });
+      s += cellT(60, 128, 120, 28, '1,500개', { a: 'e', lc: C.ink, b: 1, fill: C.greenL });
       s += t(26, 58, '보임', { size: 13, c: C.sub }) + t(26, 142, '합계', { size: 13, c: C.sub });
       s += t(120, 176, '실제 값 = 500 (숫자)', { a: 'm', size: 14 });
-      s += t(120, 200, '형식 코드 예 : 0"W/h"', { a: 'm', size: 14, c: C.blue, b: 1, ans: true });
+      s += t(120, 200, '형식 코드 예 : 0"개"', { a: 'm', size: 14, c: C.blue, b: 1, ans: true });
       /* 오른쪽 */
-      ['500W/h', '450W/h', '550W/h'].forEach(function (v, i) { s += cellT(300, 44 + i * 28, 120, 28, v, { a: 's', lc: C.ink }); });
+      ['500개', '450개', '550개'].forEach(function (v, i) { s += cellT(300, 44 + i * 28, 120, 28, v, { a: 's', lc: C.ink }); });
       s += cellT(300, 128, 120, 28, '0', { a: 'e', lc: C.ink, b: 1, fill: C.redL, c: C.red });
       s += t(360, 176, '값이', { a: 'e', size: 14 }) + t(366, 176, '문자', { a: 's', size: 14, b: 1, c: C.red, ans: true }) +
         t(404, 176, '가 된다', { a: 's', size: 14 });
